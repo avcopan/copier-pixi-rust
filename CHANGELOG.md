@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- In-house packages are pinned exactly: `.claude/rules/dependencies.md` now says that a dependency on one of your own packages is `==` its release, in `pyproject.toml` and `pixi.toml` alike (`pixi run add <package>==<version>`), while external packages keep their SPEC 0 lower bounds and no upper bounds. `test-lowest` keeps these pins at their release (an `==` pin allows only one version), and the rules say never to lower one to make it pass. After updating, switch existing `>=` bounds on in-house packages to `==`.
+
 ## [0.2.7] - 2026-12-01
 
 ### Changed

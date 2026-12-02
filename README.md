@@ -288,6 +288,9 @@ Lower bounds follow [SPEC 0](https://scientific-python.org/specs/spec-0000/), wi
 Since `uv add` writes the latest version as the lower bound, lower it afterwards and check with `pixi run test-lowest`.
 These rules are spelled out for Claude Code in [`.claude/rules/dependencies.md`](template/.claude/rules/dependencies.md).
 
+**In-house packages.** A dependency on one of your own packages, developed alongside this one, is instead pinned to its release with `==` (`pixi run add <package>==<version>`), in `pyproject.toml` and `pixi.toml` alike, so that each release runs against the versions it was tested with.
+`pixi run test-lowest` keeps these pins as they are, since an `==` pin allows only one version.
+
 #### Manage Dev Dependencies
 
 Development dependencies can be added or removed from the Pixi `dev` environment as follows.
