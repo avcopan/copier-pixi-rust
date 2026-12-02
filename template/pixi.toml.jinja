@@ -155,7 +155,7 @@ version = "tbump current-version"
 {% raw -%}
 changelog = { cmd = "keepachangelog release {{ version }}", args=["version"] }
 {%- endraw %}
-release = "tbump"
+release = { cmd = "tbump", depends-on = ["test-lowest"] }  # the hook skips test-lowest
 # Update against template changes (see scripts/copier-update.sh)
 copier-update = "./scripts/copier-update.sh"
 # Toggle Git hooks on/off
