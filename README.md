@@ -344,11 +344,14 @@ They run the following Pixi tasks, which you can also run individually:
 - `test-one <test>`: run one Rust test by its full path (e.g. `my_mod::tests::my_test`) and
   show what it prints, like a script (`cargo test --tests <test> -- --exact --nocapture`)
 - `test`: run Python tests with `pytest`, with the newest compatible dependency versions
-- `test-lowest`: run Python tests with `pytest`, with the lowest versions allowed by your
-  dependencies' lower bounds
 
 The hooks end by checking that the working tree is clean, so they fail if, for example,
 the committed type stub is out of date (just commit the updated files).
+
+**Fast hooks.**
+To keep commits fast, the hooks skip Python tests marked `slow` (`@pytest.mark.slow`, registered in `pyproject.toml`), and they don't run `test-lowest`, which runs the Python tests with the lowest versions allowed by your dependencies' lower bounds.
+The `test` workflow runs the full suite on every push, with both the newest and the lowest versions.
+`pixi run release` also runs `test-lowest` before it releases.
 
 **Floors for `test-lowest`.**
 The lowest solve also picks the oldest versions of transitive dependencies, and some of these are too old to work, because a package depends on them without an adequate lower bound.
@@ -426,7 +429,7 @@ Then trigger a release by running this command (once you have
 ```sh
 pixi run release <new version number>
 ```
-This updates the version in `Cargo.toml` and `pixi.toml`, turns the `[Unreleased]`
+This first runs `pixi run test-lowest` (which the pre-commit hooks skip), then updates the version in `Cargo.toml` and `pixi.toml`, turns the `[Unreleased]`
 section of `CHANGELOG.md` into an entry for the new version, updates `Cargo.lock` and
 `pixi.lock`, and creates a release commit tagged with the new
 version number, then pushes both the commit and the tag to GitHub.
@@ -511,7 +514,8 @@ This generates a project (once with and once without the Polars plugin) with
 runs its `pixi run init` and `pixi run pre-commit`, and then checks that the
 working tree is clean.
 This tests the setup and all pre-commit hooks of the generated project, including
-`test`, `test-lowest`, and `workflows`, which lints its GitHub Actions workflows.
+`test` and `workflows`, which lints its GitHub Actions workflows.
+It then runs `pixi run test-lowest`, which the hooks skip.
 The test then builds the documentation site (with the Rust API reference) the same way
 the docs workflow does, and,
 for the variant without the Polars plugin, the conda package the same way the release

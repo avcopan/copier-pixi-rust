@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- Faster pre-commit hook: it no longer runs `test-lowest`, and its test step skips tests marked `slow` (`pytest -m "not slow"`; the `slow` marker is registered in `pyproject.toml`). The `test` workflow still runs the full suite with both the newest and the lowest dependency versions, and `pixi run release` now runs `test-lowest` before `tbump`.
+
 ## [0.2.6] - 2026-11-23
 
 ### Changed
