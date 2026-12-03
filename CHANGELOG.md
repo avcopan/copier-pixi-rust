@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `.claude/rules/rust-style.md`: the Rust conventions beyond rustfmt and Clippy, moved here from a personal notes file so that collaborators get them: item order in a file and in `impl` blocks, invariants and `expect` messages, naming, and functional style. The `rust-review` skill now checks code against them.
+
 ## [0.2.8] - 2026-12-01
 
 ### Changed

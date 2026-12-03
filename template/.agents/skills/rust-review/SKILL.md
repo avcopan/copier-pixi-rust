@@ -8,7 +8,7 @@ description: >
   public Rust APIs, doc comments, or example code. Covers what Clippy cannot
   check; run the linter first.
 metadata:
-  version: "1.0"
+  version: "1.1"
   tags:
     - rust
     - code-review
@@ -32,11 +32,17 @@ Sources (cite them by code in review comments, e.g. "C-GETTER"):
    lint already reports; the checklist below is for what lints *can't* catch.
 2. **Walk the judgment checklist** over every changed public item, then skim
    private code for the idiom items.
-3. **Write the review** grouped by severity: correctness → API design →
+3. **Check the project's style rules** in `.claude/rules/rust-style.md`: item
+   order in each file and `impl` block, invariants and `expect` messages, and
+   naming. List each name that drifts from its "Naming" section, with its fix,
+   and if the code raises a naming question that section doesn't answer, say
+   so and propose a rule. Add a combinator-vs-loop comment (its "Functional
+   style").
+4. **Write the review** grouped by severity: correctness → API design →
    idiom/style → docs. Each comment names the item, the guideline code, and a
    concrete fix. When a guideline is a judgment call ("within reason"), say so
    and say which way you'd lean and why.
-4. **Project conventions win.** If the project's `CLAUDE.md` or planning docs
+5. **Project conventions win.** If the project's `CLAUDE.md` or planning docs
    say otherwise (e.g. "the user writes all code, so only suggest fixes"), follow
    them.
 
