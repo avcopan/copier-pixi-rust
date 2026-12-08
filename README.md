@@ -432,7 +432,7 @@ Then trigger a release by running this command (once you have
 ```sh
 pixi run release <new version number>
 ```
-This first runs `pixi run test-lowest` (which the pre-commit hooks skip), then updates the version in `Cargo.toml` and `pixi.toml`, turns the `[Unreleased]`
+This first stops if the `[Unreleased]` section is empty (`pixi run changelog-check`) and runs `pixi run test-lowest` (which the pre-commit hooks skip), then updates the version in `Cargo.toml` and `pixi.toml`, turns the `[Unreleased]`
 section of `CHANGELOG.md` into an entry for the new version, updates `Cargo.lock` and
 `pixi.lock`, and creates a release commit tagged with the new
 version number, then pushes both the commit and the tag to GitHub.

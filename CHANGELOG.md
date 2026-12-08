@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `pixi run release` stops if `CHANGELOG.md` has no entries under `[Unreleased]` (the new `changelog-check` task, `scripts/changelog-check.sh`), before it runs `test-lowest` or changes anything. Before, an empty `[Unreleased]` became an empty version entry and empty GitHub release notes. The template repo's own release has the same check.
+
 ## [0.2.10] - 2026-12-04
 
 ### Changed
