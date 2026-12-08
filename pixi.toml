@@ -20,7 +20,8 @@ pre-commit = "lefthook run pre-commit --all-files"
 # Initiate release
 version = "tbump current-version"
 changelog = { cmd = "keepachangelog release {{ version }}", args=["version"] }
-release = "tbump"
+changelog-check = "./scripts/changelog-check.sh"  # release stops if [Unreleased] is empty
+release = { cmd = "tbump", depends-on = ["changelog-check"] }
 # Toggle Git hooks on/off
 hooks = "./scripts/hooks.sh"
 # Set up this repository after cloning it (only run once)
