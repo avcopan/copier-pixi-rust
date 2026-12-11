@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Removed
+- The `.claude/rules/` files (`rust-style.md`, `dependencies.md`) and the `rust-review` skill. The coding standards (including the Rust API Guidelines checklist) and the dependency policy now live in a shared Home Repo, read during review instead of loaded into every session, and Matt Pocock's `code-review` skill takes over from `rust-review`. `pixi run copier-update` deletes them from a generated project.
+
+### Changed
+- Dependency bounds: SPEC 0 lower bounds apply only to `requires-python` and to core packages likely to share an environment (SPEC 0's list plus pydantic); other external packages keep the `>=latest` floor that `uv add` writes.
+
 ## [0.2.11] - 2026-12-08
 
 ### Added
