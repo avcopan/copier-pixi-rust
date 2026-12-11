@@ -29,7 +29,7 @@ This is primarily for my own development.
 - Rust API reference with [rustdoc](https://doc.rust-lang.org/rustdoc/), published with the documentation site and on [docs.rs](https://docs.rs/)
 - Documentation hosting on [GitHub Pages](https://docs.github.com/en/pages)
 - Great Docs [agent skills](https://posit-dev.github.io/great-docs/user-guide/agent-skills.html) for [Claude Code](https://code.claude.com/docs/en/skills)
-- A `rust-review` agent skill and lints for the [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/)
+- Lints for the [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/)
 - Continuous integration with [GitHub Actions](https://github.com/features/actions), including:
   - Linting, formatting, testing, etc.
   - Deploying the documentation site
@@ -284,9 +284,9 @@ in the
 These dependencies are then
 [mapped into Conda packages](https://pixi.prefix.dev/latest/build/backends/pixi-build-python/#automatic-pypi-dependency-mapping)
 by Pixi.
-Lower bounds follow [SPEC 0](https://scientific-python.org/specs/spec-0000/), with no upper bounds unless there is a specific reason, and dev tools stay at their newest versions.
-Since `uv add` writes the latest version as the lower bound, lower it afterwards and check with `pixi run test-lowest`.
-These rules are spelled out for Claude Code in [`.claude/rules/dependencies.md`](template/.claude/rules/dependencies.md).
+`requires-python` and core packages that are likely to share an environment with yours (SPEC 0's list, such as numpy and scipy, plus pydantic) get [SPEC 0](https://scientific-python.org/specs/spec-0000/) lower bounds; check them with `pixi run test-lowest`.
+Other packages keep the latest version that `uv add` writes as the lower bound.
+There are no upper bounds unless there is a specific reason, and dev tools stay at their newest versions.
 
 **In-house packages.** A dependency on one of your own packages, developed alongside this one, is instead pinned to its release with `==` (`pixi run add <package>==<version>`), in `pyproject.toml` and `pixi.toml` alike, so that each release runs against the versions it was tested with.
 `pixi run test-lowest` keeps these pins as they are, since an `==` pin allows only one version.
@@ -411,11 +411,6 @@ ln -s ../../.pixi/envs/default/lib/python3.X/site-packages/sqlmodel/.agents/skil
 The link points into the Pixi environment, so it resolves after `pixi install`.
 Its path names the Python minor version, so update it after a Python upgrade.
 [library-skills](https://github.com/tiangolo/library-skills) can't make these links in a Pixi project: it finds a copy of each skill in every environment under `.pixi/` and skips them all as name collisions.
-A further skill, `rust-review`, reviews Rust code against the
-[Rust API Guidelines](https://rust-lang.github.io/api-guidelines/checklist.html) and
-the Rust Book's conventions for `use` paths and public APIs, covering what the
-lints in `Cargo.toml` cannot check.
-Claude Code loads it when asked for a review of Rust code, or run `/rust-review`.
 
 #### Release New Versions
 
