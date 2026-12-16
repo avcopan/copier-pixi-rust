@@ -44,6 +44,9 @@ pre-commit:
       run: pixi run -e dev workflows
       tags: [check]
 
+    # `git diff --exit-code` fails if a tracked file differs from the index, e.g. because a
+    # step above reformatted it. It is meant to pass only during a commit, after `git add`:
+    # on uncommitted work (e.g. `pixi run pre-commit` before staging), it always fails.
     10-check-clean:
       run: git diff --exit-code
       tags: [check]

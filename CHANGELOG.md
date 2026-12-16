@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+- `lefthook.yaml`: a comment on the `check-clean` step explains that it is meant to pass only during a commit. Run on uncommitted work (e.g. `pixi run pre-commit` before `git add`), it always fails, which misled people and agents into chasing a non-problem.
+
 ## [0.3.0] - 2026-12-11
 
 ### Removed
