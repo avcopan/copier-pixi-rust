@@ -5,6 +5,7 @@ A generated project is a Cargo workspace with two crates: the library (root `Car
 `template/` (`_subdirectory`) is what gets generated.
 The repo root has its own tooling that mirrors the generated projects (tbump releases, Lefthook hooks, `pixi run init`/`hooks`).
 [`README.md`](README.md) is the reference for how everything works, including the "How It Works" section.
+Agents in generated repos are pointed at it (the Home Repo's AGENTS.md), so a change updates the README sections it affects in the same commit.
 Read the relevant section before changing anything.
 This is the Rust counterpart of [copier-pixi-python](https://github.com/avcopan/copier-pixi-python).
 Keep the two consistent when a change applies to both, and read that repo's `CLAUDE.md` too, since its conventions and general pitfalls apply here.
