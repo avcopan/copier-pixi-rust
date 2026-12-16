@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-16
+
 ### Changed
 - `docs` workflow: also builds the documentation site on pull requests, so a page that fails to render shows up before the merge instead of after it. Only pushes to `main` (and manual runs) upload and deploy the site, and the concurrency group is per branch (`docs-<ref>`), so PR builds don't queue behind deployments while runs on `main` still deploy one at a time, in push order. A new push to a pull request cancels its older docs build.
 
