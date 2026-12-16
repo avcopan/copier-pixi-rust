@@ -3,15 +3,11 @@ name: docs
 on:
   push:
     branches: [main]
+  pull_request:  # build only, to catch rendering errors before the merge
   workflow_dispatch:
 
 permissions:
   contents: read
-
-# Let a running deployment finish before starting the next one
-concurrency:
-  group: pages
-  cancel-in-progress: false
 
 env:
   # Install the package in non-editable mode, so that the environments restored by the
@@ -42,6 +38,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}  # for the changelog page (from GitHub Releases)
 
       - name: Upload documentation site
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:
           path: great-docs/_site
@@ -49,7 +46,12 @@ jobs:
 
   deploy:
     needs: build
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    # Let a running deployment finish before starting the next one
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     permissions:
       pages: write
       id-token: write  # to deploy to GitHub Pages

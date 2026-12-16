@@ -32,7 +32,7 @@ This is primarily for my own development.
 - Lints for the [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/)
 - Continuous integration with [GitHub Actions](https://github.com/features/actions), including:
   - Linting, formatting, testing, etc.
-  - Deploying the documentation site
+  - Building the documentation site on pull requests, and deploying it from `main`
   - Publishing Conda (prefix.dev), PyPI, and crates.io packages, using Trusted Publishing
   - Creating releases
 
@@ -378,6 +378,7 @@ This builds the site into `great-docs/_site/` and serves it at
 To only build the site, run `pixi run docs-build`.
 The [docs workflow](template/.github/workflows/docs.yml) builds and deploys the site
 on every push to the `main` branch.
+It also builds the site on every pull request, without deploying it, so that a page that fails to render shows up before the merge.
 
 The site is built with [Great Docs](https://posit-dev.github.io/great-docs/), and
 configured in the `great-docs.yml` file.
