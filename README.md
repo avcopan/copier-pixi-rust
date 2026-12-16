@@ -376,8 +376,7 @@ pixi run docs-preview
 This builds the site into `great-docs/_site/` and serves it at
 <http://localhost:3000>.
 To only build the site, run `pixi run docs-build`.
-The [docs workflow](template/.github/workflows/docs.yml) builds and deploys the site
-on every push to the `main` branch.
+The [docs workflow](template/.github/workflows/docs.yml) builds and deploys the site on every push to the `main` branch and on manual runs.
 It also builds the site on every pull request, without deploying it, so that a page that fails to render shows up before the merge.
 
 The site is built with [Great Docs](https://posit-dev.github.io/great-docs/), and

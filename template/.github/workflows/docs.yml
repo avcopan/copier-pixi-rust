@@ -9,6 +9,12 @@ on:
 permissions:
   contents: read
 
+# One run at a time per branch, so deploys from main go out in push order;
+# a new push to a pull request cancels its older build
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 env:
   # Install the package in non-editable mode, so that the environments restored by the
   # Pixi cache are complete (editable installs place the compiled module in python/,
@@ -48,10 +54,6 @@ jobs:
     needs: build
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-    # Let a running deployment finish before starting the next one
-    concurrency:
-      group: pages
-      cancel-in-progress: false
     permissions:
       pages: write
       id-token: write  # to deploy to GitHub Pages
