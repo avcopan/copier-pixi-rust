@@ -25,6 +25,6 @@ pre-commit:
 
     # `git diff --exit-code` fails if a tracked file differs from the index, e.g. because a
     # step above reformatted it. It is meant to pass only during a commit, after `git add`:
-    # on uncommitted work (e.g. `pixi run pre-commit` before staging), it always fails.
+    # while changes are unstaged (e.g. `pixi run pre-commit` on work in progress), it fails.
     4-check-clean:
       run: git diff --exit-code

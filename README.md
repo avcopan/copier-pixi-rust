@@ -351,6 +351,12 @@ They run the following Pixi tasks, which you can also run individually:
 The hooks end by checking that the working tree is clean, so they fail if, for example,
 the committed type stub is out of date (just commit the updated files).
 
+**Quiet output.**
+The hooks print only a summary and the output of failing steps (`output` in `lefthook.yaml`).
+To see more, set `LEFTHOOK_OUTPUT` as in [these instructions](https://lefthook.dev/configuration/output.html).
+The last hook, `check-clean`, fails if any file differs from what is staged, so it is meant to pass only during a commit.
+When you run the hooks on unstaged changes, it fails even if every other hook passes.
+
 **Fast hooks.**
 To keep commits fast, the hooks skip Python tests marked `slow` (`@pytest.mark.slow`, registered in `pyproject.toml`), and they don't run `test-lowest`, which runs the Python tests with the lowest versions allowed by your dependencies' lower bounds.
 The `test` workflow runs the full suite on every push, with both the newest and the lowest versions.
