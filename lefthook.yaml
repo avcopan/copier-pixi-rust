@@ -1,3 +1,10 @@
+# Print only the summary and the output of failing steps, to keep commits readable for
+# people and agents. `LEFTHOOK_OUTPUT` overrides the list, e.g.
+# `LEFTHOOK_OUTPUT=summary,success,failure,execution_out` also shows passing output.
+output:
+  - summary
+  - failure
+
 # Commands are run in the order of their names
 pre-commit:
   parallel: false
@@ -16,5 +23,8 @@ pre-commit:
     3-workflows:
       run: pixi run workflows
 
+    # `git diff --exit-code` fails if a tracked file differs from the index, e.g. because a
+    # step above reformatted it. It is meant to pass only during a commit, after `git add`:
+    # while changes are unstaged (e.g. `pixi run pre-commit` on work in progress), it fails.
     4-check-clean:
       run: git diff --exit-code

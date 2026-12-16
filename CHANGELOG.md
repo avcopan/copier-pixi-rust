@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+- `lefthook.yaml`: a comment on the `check-clean` step explains that it is meant to pass only during a commit. While changes are unstaged (e.g. `pixi run pre-commit` before `git add`), it fails, which misled people and agents into chasing a non-problem.
+- `lefthook.yaml`: quieter hook output. Lefthook prints only the summary and the output of failing steps (`output: [summary, failure]`), instead of about 4 KB of box drawing and colour codes per commit, all of which ended up in an agent's context. Colours stay on in a terminal, and piped output, as an agent sees it, now has no colour codes. Set `LEFTHOOK_OUTPUT` to see more.
+
 ## [0.3.0] - 2026-12-11
 
 ### Removed
