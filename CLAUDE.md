@@ -19,6 +19,9 @@ Test `pixi run copier-update` and releases by hand in a real project generated f
 - `pixi run test` (`tests/test_template.py`, for both variants, `plain` and `polars`; locally with a warm cache, `plain` takes about 2 min and `polars` about 12 min; in CI, where the variants run in parallel, `plain` takes about 1 min and `polars` 6.5–9 min) generates a project, runs its `pixi run init` and `pixi run pre-commit`, and checks for a clean tree.
   It also builds the docs (with rustdoc), and the conda package for `plain`.
   Use `pixi run test -k plain` for a faster loop.
+  Run it locally when a change can break a generated project's tasks or build: `pixi.toml.jinja`, `Cargo.toml.jinja`, `pyproject.toml.jinja`, `lefthook.yaml`, `template/scripts/`, `template/.github/`, `great-docs.yml.jinja`, `copier.yml`, or the generated source and tests.
+  For other changes, such as `.gitignore`, READMEs, CHANGELOG or comments, push the branch and let CI's `test` workflow run it.
+  Always run it before preparing a release.
 - Releases work as in copier-pixi-python: CHANGELOG, then `pixi run release X.Y.Z`.
   Work on a feature branch and push it after committing; push `main` only when the user asks for that push, and never force-push.
   The user does all releases: commit and prepare them, but never run `pixi run release`.
